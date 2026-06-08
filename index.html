@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPF 聯邦創道基金 | Federal Pioneer Fund</title>
+  <style>
+    :root {
+      --bg: #07070b;
+      --surface: rgba(12, 14, 16, 0.95);
+      --surface-strong: rgba(6, 7, 9, 0.98);
+      --gold: #c8102e; /* accent red */
+      --gold-soft: rgba(200, 16, 45, 0.12);
+      --text: #ffffff;
+      --text-muted: #d7dde3;
+      --border: rgba(200, 16, 45, 0.18);
+      --sheen: rgba(255,255,255,0.04);
+      --shadow: 0 20px 70px rgba(0,0,0,0.6);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(200,16,45,0.06), transparent 28%),
+                  radial-gradient(circle at 80% 10%, rgba(255,255,255,0.03), transparent 22%),
+                  linear-gradient(180deg, #07070b 0%, #000409 100%),
+                  repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 6px);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-wrapper {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 20, 36, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(200,16,45,0.3);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 4px;
+    }
+
+    .brand-text .name {
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .brand-text .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold);
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 16px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(0,34,68,0.48), rgba(0,0,0,0.7));
+      border: 1px solid rgba(200,16,45,0.14);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent 25%, rgba(255,255,255,0.02) 60%);
+      mix-blend-mode: overlay;
+    }
+
+    .hero video {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 560px;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+      padding: 48px;
+      gap: 28px;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      align-self: center;
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 4vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-shadow: 0 18px 42px rgba(0,0,0,0.48);
+    }
+
+    .hero-copy p {
+      margin: 24px 0 28px;
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-copy .hero-pill {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: rgba(200,16,45,0.14);
+      border: 1px solid rgba(200,16,45,0.24);
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-copy .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .hero-copy .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(200,16,45,0.2);
+      font-weight: 700;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .hero-copy .button.primary {
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(200,16,45,0.98));
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(200,16,45,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .hero-copy .button.secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    .hero-copy .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-badge {
+      align-self: start;
+      justify-self: end;
+      background: rgba(1, 9, 24, 0.82);
+      border: 1px solid rgba(200,16,45,0.16);
+      padding: 28px;
+      border-radius: 28px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+      max-width: 380px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-badge h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .hero-badge .brand-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-badge .brand-line img {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(200,16,45,0.3);
+    }
+
+    main {
+      padding: 48px 0 120px;
+      display: grid;
+      gap: 72px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-title .tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(200,16,45,0.14);
+      color: var(--gold);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.3vw, 2.2rem);
+    }
+
+    .media-hub {
+      display: grid;
+      gap: 32px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .video-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(5, 21, 45, 0.92);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      transition: transform 180ms ease, border-color 180ms ease;
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200,16,45,0.3);
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88);
+    }
+
+    .video-card .info {
+      padding: 18px;
+    }
+
+    .video-card .info h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .video-card .info p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      min-height: 240px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: transform 180ms ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item::after {
+      content: "查看高清图像";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      opacity: 0;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.68));
+      font-size: 0.92rem;
+      transition: opacity 180ms ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .ideology {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .ideology-card {
+      background: linear-gradient(180deg, rgba(1,10,25,0.98), rgba(2,17,35,0.88));
+      border-radius: 32px;
+      padding: 34px;
+      border: 1px solid rgba(200,16,45,0.14);
+      box-shadow: var(--shadow);
+      min-height: 320px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .ideology-card h3 {
+      margin: 0;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ideology-card p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .ideology-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+      list-style: disc;
+      display: grid;
+      gap: 12px;
+    }
+
+    .download-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .download-card {
+      display: grid;
+      gap: 18px;
+      padding: 30px;
+      border-radius: 28px;
+      background: rgba(3, 16, 35, 0.94);
+      border: 1px solid rgba(200,16,45,0.18);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.24);
+    }
+
+    .download-card h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--gold);
+    }
+
+    .download-card p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .download-card .download-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(200,16,45,0.14);
+      border: 1px solid rgba(200,16,45,0.22);
+      color: var(--gold);
+      font-weight: 700;
+      transition: background 180ms ease;
+    }
+
+    .download-card .download-link:hover {
+      background: rgba(200,16,45,0.24);
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 28px;
+    }
+
+    .roadmap p {
+      margin: 0 0 8px;
+      color: var(--text-muted);
+    }
+
+    .roadmap .steps {
+      display: grid;
+      gap: 18px;
+    }
+
+    .roadmap-step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(2,15,31,0.96);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+    }
+
+    .roadmap-step img {
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid rgba(200,16,45,0.14);
+    }
+
+    .roadmap-step h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .roadmap-step p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .risk-footer {
+      padding: 42px 0 24px;
+      display: grid;
+      gap: 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .risk-content {
+      display: grid;
+      gap: 18px;
+      padding: 28px;
+      background: rgba(5, 14, 29, 0.95);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px;
+    }
+
+    .risk-content h3 {
+      margin: 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    .risk-content p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 0 28px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(200,16,45,0.25);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,8,18,0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 50;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 26px;
+      right: 26px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.62);
+      color: #fff;
+      display: grid;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .video-note {
+      color: var(--text-muted);
+      display: inline-block;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-overlay {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+
+      .hero-badge {
+        justify-self: stretch;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .download-cards,
+      .ideology,
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-wrapper {
+        padding: 0 18px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        gap: 16px;
+      }
+
+      .hero video {
+        min-height: 360px;
+      }
+
+      .hero-copy h1 {
+        font-size: 2.6rem;
+      }
+
+      .gallery-grid,
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-badge {
+        padding: 24px;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="page-wrapper topbar">
+      <div class="brand">
+        <img src="logo1.jpg" alt="FPF 聯邦創道基金 標誌" />
+        <div class="brand-text">
+          <span class="name">FPF 聯邦創道基金</span>
+          <span class="subtitle">Federal Pioneer Fund · 香港 · 全球服務</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#media">媒體展廳</a>
+        <a href="#ideology">核心理念</a>
+        <a href="#downloads">文獻下載</a>
+        <a href="#roadmap">全球路線圖</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="hero" aria-label="FPF 主視覺區">
+      <video id="heroVideo" src="V1.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-overlay">
+        <div class="hero-copy">
+          <p class="hero-pill">資本所至 · 新道必開</p>
+          <h1>立足香港，服務全球的創新資本平台</h1>
+          <p>FPF 聯邦創道基金運用聯邦資源協同與先鋒價值探索，構建AI科技、優質股票、避險黃金與數位化資產的全球配置新時代。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#downloads">下載白皮書</a>
+            <a class="button secondary" href="#roadmap">查看全球路線</a>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <h2>FPF Global Vision</h2>
+          <p>聯合全球金融視野，構建跨境資產配置框架，驅動下一代財富迭代。</p>
+          <div class="brand-line">
+            <img src="logo2.jpg" alt="FPF 第二品牌標誌" />
+            <div>
+              <strong>創道價值探索</strong>
+              <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">金融科技與數位資產領先部署</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="media-hub">
+      <div class="section-title">
+        <span class="tag">Media Hub</span>
+        <h2>媒體展廳 · 全面呈現</h2>
+      </div>
+      <div class="video-grid">
+        <div class="video-card" data-video="V2.mp4">
+          <video muted loop playsinline preload="metadata" src="V2.mp4"></video>
+          <div class="info">
+            <h3>AI 資本動能</h3>
+            <p>從技術突破到全球部署，捕捉未來科技資產成長。</p>
+          </div>
+        </div>
+        <div class="video-card" data-video="V3.mp4">
+          <video muted loop playsinline preload="metadata" src="V3.mp4"></video>
+          <div class="info">
+            <h3>環球配置策略</h3>
+            <p>以香港為樞紐，打造低息周期中的平衡資產組合。</p>
+          </div>
+        </div>
+        <div class="video-card" data-video="V4.mp4">
+          <video muted loop playsinline preload="metadata" src="V4.mp4"></video>
+          <div class="info">
+            <h3>優質股票與黃金</h3>
+            <p>融通價值與避險，構築穩健的長期收益引擎。</p>
+          </div>
+        </div>
+        <div class="video-card" data-video="V5.mp4">
+          <video muted loop playsinline preload="metadata" src="V5.mp4"></video>
+          <div class="info">
+            <h3>數位化資產革新</h3>
+            <p>創新RWA資產，拓展可信賴的數位化財富邊界。</p>
+          </div>
+        </div>
+      </div>
+      <p class="video-note">點擊任一視頻，立即切換主視覺播放器並連續播映。</p>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <span class="tag">Visual Gallery</span>
+        <h2>瀑布圖相冊 · 名片式影像</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-src="pic1.jpg"><img src="pic1.jpg" alt="FPF 宣傳圖片 1" /></div>
+        <div class="gallery-item" data-src="pic2.jpg"><img src="pic2.jpg" alt="FPF 宣傳圖片 2" /></div>
+        <div class="gallery-item" data-src="pic3.jpg"><img src="pic3.jpg" alt="FPF 宣傳圖片 3" /></div>
+        <div class="gallery-item" data-src="pic4.jpg"><img src="pic4.jpg" alt="FPF 宣傳圖片 4" /></div>
+        <div class="gallery-item" data-src="pic5.jpg"><img src="pic5.jpg" alt="FPF 宣傳圖片 5" /></div>
+        <div class="gallery-item" data-src="pic6.jpg"><img src="pic6.jpg" alt="FPF 宣傳圖片 6" /></div>
+        <div class="gallery-item" data-src="pic7.jpg"><img src="pic7.jpg" alt="FPF 宣傳圖片 7" /></div>
+        <div class="gallery-item" data-src="pic8.jpg"><img src="pic8.jpg" alt="FPF 宣傳圖片 8" /></div>
+        <div class="gallery-item" data-src="pic9.jpg"><img src="pic9.jpg" alt="FPF 宣傳圖片 9" /></div>
+      </div>
+    </section>
+
+    <section id="ideology" class="ideology">
+      <div class="ideology-card">
+        <h3>聯邦 Federal</h3>
+        <p>跨區資源協同，採集全球財富與政策動能，將香港作為聯結東西的核心節點。</p>
+        <ul>
+          <li>多元市場交互，構建全球資產網絡。</li>
+          <li>嚴選合作生態，整合頂級金融、科技與合規實力。</li>
+          <li>堅守資本透明，讓每一步配置都有可追溯的風險管理。</li>
+        </ul>
+      </div>
+      <div class="ideology-card">
+        <h3>創道 Pioneer</h3>
+        <p>通過創新理念與科技視角，探索資本邊界，讓新道成為企業成長與財富傳承的動力源。</p>
+        <ul>
+          <li>AI科技成長資產，引領新一代增長曲線。</li>
+          <li>優質股票與黃金，兼顧波動與避險。</li>
+          <li>創新數位化資產 (RWA)，打造可信賴的新型資本鏈路。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="downloads" class="download-cards">
+      <div class="download-card">
+        <h3>核心文獻下載</h3>
+        <p>下載《FPF 聯邦創道基金 - 全球資產配置新時代.pdf》，瞭解我們的策略架構、全球佈局與資本哲學。</p>
+        <a class="download-link" href="FPF 聯邦創道基金 - 全球資產配置新時代.pdf" download>下載 PDF</a>
+      </div>
+      <div class="download-card">
+        <h3>深度白皮書</h3>
+        <p>下載《FPF 全球資產配置白皮書 - 2026版-V1.0.docx》，深入閱讀我們的市場觀察、資產框架與風控模型。</p>
+        <a class="download-link" href="FPF 全球資產配置白皮書 - 2026版-V1.0.docx" download>下載 DOCX</a>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap">
+      <div class="section-title">
+        <span class="tag">Global Roadmap</span>
+        <h2>全球配置路線圖 · 時代定義到財富遷徙</h2>
+      </div>
+      <p>FPF 的全球配置路線，從宏觀趨勢推導到執行策略，兼容新經濟、穩健傳統與數位資產創新三大維度。</p>
+      <div class="steps">
+        <div class="roadmap-step">
+          <img src="pic7.jpg" alt="時代定義" />
+          <div>
+            <h3>時代定義</h3>
+            <p>聚焦AI、數位化與地緣經濟新格局，捕捉全球資本循環的下一個切換點。</p>
+          </div>
+        </div>
+        <div class="roadmap-step">
+          <img src="pic8.jpg" alt="資產協同" />
+          <div>
+            <h3>資產協同</h3>
+            <p>平衡成長與避險，將機會性股票、黃金與RWA資產納入多層次配置。</p>
+          </div>
+        </div>
+        <div class="roadmap-step">
+          <img src="pic9.jpg" alt="財富遷徙" />
+          <div>
+            <h3>財富遷徙</h3>
+            <p>依托香港市場優勢，運營全球資本流動，協助客戶從風險規避邁向可持續增長。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="risk-footer">
+      <div class="risk-content">
+        <h3>風險提示</h3>
+        <p>本網站所載內容僅為資訊披露，非投資建議。投資涉及風險，市場價格可能上升或下跌，歷史業績並不代表未來表現。投資者應審慎評估自身風險承受能力，必要時諮詢合資格專業人士。</p>
+        <p>FPF 聯邦創道基金在不同司法管轄區的合法性、稅務和合規要求可能存在差異。任何文件與數據僅供參考，不構成購買、出售或持有任何金融產品的要約或邀請。</p>
+      </div>
+      <footer>
+        <div class="footer-brand">
+          <img src="logo3.jpg" alt="FPF 聯邦創道基金 頁腳標誌" />
+          <span>© 2026 FPF 聯邦創道基金。保留所有權利。</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">隱私條款</a>
+          <a href="#">使用條款</a>
+          <a href="#">聯繫我們</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖像放大預覽">
+    <button class="lightbox-close" id="lightboxClose" aria-label="關閉">✕</button>
+    <img id="lightboxImage" src="" alt="放大預覽圖像" />
+  </div>
+
+  <script>
+    const heroVideo = document.getElementById('heroVideo');
+    const videoCards = document.querySelectorAll('.video-card');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    videoCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const src = card.dataset.video;
+        if (!src) return;
+        heroVideo.src = src;
+        heroVideo.play().catch(() => {});
+        videoCards.forEach(item => item.style.borderColor = 'rgba(255,255,255,0.08)');
+        card.style.borderColor = 'rgba(200,16,45,0.38)';
+      });
+    });
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.dataset.src;
+        if (!src) return;
+        lightboxImage.src = src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      lightboxImage.src = '';
+    });
+
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox || event.target === lightboxClose) {
+        lightbox.classList.remove('active');
+        lightboxImage.src = '';
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+        lightboxImage.src = '';
+      }
+    });
+  </script>
+</body>
+</html>
